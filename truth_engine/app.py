@@ -257,18 +257,30 @@ def bootstrap_kb() -> None:
         return
     st.session_state.kb_bootstrapped = True
     try:
-        collection = load_existing_collection() if collection_exists() else None
-        if collection is not None:
+        # Try to load existing index first (fast, no spinner)
+        if collection_exists():
+            collection = load_existing_collection()
+            if collection is not None:
+                build_bm25_index(collection)
+                st.session_state.collection = collection
+                _update_chunk_counts(collection)
+                st.session_state.kb_ready = True
+                st.session_state.kb_error = None
+                return
+        
+        # No index found; rebuild from source files silently with spinner
+        # (first-time Render deployments need this)
+        with st.spinner("🔄 Building knowledge base (first startup)..."):
+            chunks     = ingest_all_sources()
+            collection = build_vector_store(chunks)
             build_bm25_index(collection)
             st.session_state.collection = collection
             _update_chunk_counts(collection)
             st.session_state.kb_ready = True
             st.session_state.kb_error = None
-        else:
-            st.session_state.kb_ready = False
     except Exception as exc:
         st.session_state.kb_ready = False
-        st.session_state.kb_error = str(exc)
+        st.session_state.kb_error = f"First-time KB build failed: {str(exc)}"
 
 
 bootstrap_kb()

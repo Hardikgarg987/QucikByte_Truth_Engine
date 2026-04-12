@@ -71,7 +71,26 @@ This project now includes Render-safe defaults:
 - `ENABLE_CROSS_ENCODER=false` in `render.yaml` (reduces memory pressure on free instances)
 - `healthCheckPath: /_stcore/health` in `render.yaml`
 - Streamlit usage telemetry disabled (`--browser.gatherUsageStats false` + `.streamlit/config.toml`)
-- App boot only loads existing FAISS index by default; full indexing runs when you click **↺ Rebuild Index**
+- App automatically builds the knowledge base on first startup (if FAISS index doesn't exist)
+
+### First-Time Startup (Render)
+
+On first deploy, the app shows `🔄 Building knowledge base (first startup)...` while embedding and indexing all source files. This takes 2–3 minutes on Render free tier. **Be patient** — page will load once complete. Subsequent startups are instant (loads prebuilt index from disk).
+
+### Non-Critical Console Warnings
+
+**`torch.classes._path._path` error** (PyTorch)  
+Appears repeatedly in logs: *"Tried to instantiate class '__path__._path', but it does not exist!"*  
+→ Harmless. Comes from sentence-transformers internals. Model loads and works correctly.
+
+**`WebSocket is already in CLOSING or CLOSED state`**  
+→ Harmless. Normal Streamlit client reconnection attempt.
+
+**`Gather usage stats: false`**  
+→ Expected. Telemetry is disabled by `.streamlit/config.toml`.
+
+**Font preload warnings** (*"was preloaded using link preload but not used..."*)  
+→ Harmless. Browser warning about Streamlit's font loading timing. No impact on app.
 
 ## Source Hierarchy
 
