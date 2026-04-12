@@ -540,8 +540,8 @@ with right_col:
 # ─────────────────────────────────────────────────────────────────────────────
 if submit and user_query.strip():
     if not st.session_state.kb_ready or st.session_state.collection is None:
-  kb_msg = st.session_state.kb_error or "Click ↺ Rebuild Index to initialize it."
-  st.error(f"Knowledge base not loaded. {kb_msg}")
+        kb_msg = st.session_state.kb_error or "Click ↺ Rebuild Index to initialize it."
+        st.error(f"Knowledge base not loaded. {kb_msg}")
     else:
         st.session_state.submitted_query = user_query.strip()
 
