@@ -25,6 +25,30 @@ python cli.py --rebuild                                    # force re-index
 python cli.py --json-output --query "..."                  # JSON output
 ```
 
+## Deploy On Render (Streamlit)
+
+This repo is deployable on Render with the included blueprint file:
+
+- `render.yaml` at repository root
+- `rootDir: truth_engine` (because the app lives in a subfolder)
+- Start command binds to Render's dynamic port:
+  `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
+
+### Steps
+
+1. Push your repo to GitHub.
+2. In Render, click **New +** -> **Blueprint**.
+3. Connect the repo and deploy.
+4. In Render service settings, set secrets:
+   - `GEMINI_API_KEY` (if using Gemini)
+   - `GROQ_API_KEY` (if using Groq)
+
+### Notes
+
+- Python is pinned in `render.yaml` via `PYTHON_VERSION=3.10.14` for compatibility.
+- `faiss_store/` is gitignored; index files are rebuilt at startup from `data/`.
+- First deploy can take longer due to model downloads and index creation.
+
 ## Source Hierarchy
 
 | Source | File | Priority | Description |
