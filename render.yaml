@@ -4,8 +4,9 @@ services:
     env: python
     rootDir: truth_engine
     plan: free
+    healthCheckPath: /_stcore/health
     buildCommand: pip install -r requirements.txt
-    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
     envVars:
       - key: PYTHON_VERSION
         value: 3.10.14
@@ -13,3 +14,5 @@ services:
         sync: false
       - key: GROQ_API_KEY
         sync: false
+      - key: ENABLE_CROSS_ENCODER
+        value: "false"

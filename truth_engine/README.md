@@ -60,6 +60,19 @@ After pulling latest changes:
 2. Click **Manual Deploy** -> **Clear build cache & deploy**.
 3. Wait for rebuild, then open the service URL again.
 
+### Console Logs: `ERR_BLOCKED_BY_CLIENT`, `Segment snippet included twice`, `502 /_stcore/health`
+
+- `ERR_BLOCKED_BY_CLIENT` is usually a browser extension (ad blocker/privacy blocker), not an app bug.
+- `Segment snippet included twice` is telemetry script noise and is non-fatal.
+- `502` on `/_stcore/health` or `/_stcore/host-config` means Streamlit backend is not healthy yet (startup, restart, or crash).
+
+This project now includes Render-safe defaults:
+
+- `ENABLE_CROSS_ENCODER=false` in `render.yaml` (reduces memory pressure on free instances)
+- `healthCheckPath: /_stcore/health` in `render.yaml`
+- Streamlit usage telemetry disabled (`--browser.gatherUsageStats false` + `.streamlit/config.toml`)
+- App boot only loads existing FAISS index by default; full indexing runs when you click **↺ Rebuild Index**
+
 ## Source Hierarchy
 
 | Source | File | Priority | Description |

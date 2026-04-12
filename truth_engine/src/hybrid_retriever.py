@@ -25,6 +25,7 @@ from src.config import (
     TOP_K_RETRIEVAL,
     RRF_K,
     RERANKER_MODEL,
+    ENABLE_CROSS_ENCODER,
     SIMILARITY_THRESHOLD,
 )
 from src.vector_store import retrieve_chunks as faiss_retrieve
@@ -170,9 +171,17 @@ def _rerank(query: str, candidates: list[dict]) -> list[dict]:
     if not candidates:
         return []
 
-    ce       = get_cross_encoder()
-    pairs    = [(query, c["text"]) for c in candidates]
-    scores   = ce.predict(pairs)                   # Raw logits (unbounded)
+    if not ENABLE_CROSS_ENCODER:
+        # Render free instances can be memory constrained; keep RRF ordering.
+        return sorted(candidates, key=lambda x: x.get("similarity", 0.0), reverse=True)
+
+    try:
+        ce       = get_cross_encoder()
+        pairs    = [(query, c["text"]) for c in candidates]
+        scores   = ce.predict(pairs)                   # Raw logits (unbounded)
+    except Exception as exc:
+        print(f"  [CrossEncoder] Re-rank disabled due to runtime error: {exc}")
+        return sorted(candidates, key=lambda x: x.get("similarity", 0.0), reverse=True)
 
     # Sigmoid maps logits to 0–1 probability of relevance
     import math

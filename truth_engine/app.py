@@ -204,6 +204,8 @@ st.markdown("""
 DEFAULTS = {
     "collection":      None,
     "kb_ready":        False,
+  "kb_bootstrapped": False,
+  "kb_error":        None,
     "chunk_count":     {"A": 0, "B": 0, "C": 0},
     "uploaded_names":  {"A": None, "B": None, "C": None},
     "queries_run":     0,
@@ -217,31 +219,59 @@ for k, v in DEFAULTS.items():
     if k not in st.session_state:
         st.session_state[k] = v
 
+
+def _update_chunk_counts(collection: dict) -> None:
+    counts = {"A": 0, "B": 0, "C": 0}
+    for m in collection.get("metadata", []):
+        s = m.get("source", "?")
+        if s in counts:
+            counts[s] += 1
+    st.session_state.chunk_count = counts
+
 # ─────────────────────────────────────────────────────────────────────────────
 # KB INIT
 # ─────────────────────────────────────────────────────────────────────────────
 def initialise_kb(force_rebuild=False):
-    with st.spinner("Indexing knowledge base..."):
-        if force_rebuild or not collection_exists():
-            chunks     = ingest_all_sources()
-            collection = build_vector_store(chunks)
-        else:
-            collection = load_existing_collection()
-            if collection is None:
+    try:
+        with st.spinner("Indexing knowledge base..."):
+            if force_rebuild or not collection_exists():
                 chunks     = ingest_all_sources()
                 collection = build_vector_store(chunks)
-        build_bm25_index(collection)
-        st.session_state.collection = collection
-        counts = {"A": 0, "B": 0, "C": 0}
-        for m in collection["metadata"]:
-            s = m.get("source", "?")
-            if s in counts:
-                counts[s] += 1
-        st.session_state.chunk_count = counts
-    st.session_state.kb_ready = True
+            else:
+                collection = load_existing_collection()
+                if collection is None:
+                    chunks     = ingest_all_sources()
+                    collection = build_vector_store(chunks)
+            build_bm25_index(collection)
+            st.session_state.collection = collection
+            _update_chunk_counts(collection)
+        st.session_state.kb_ready = True
+        st.session_state.kb_error = None
+    except Exception as exc:
+        st.session_state.kb_ready = False
+        st.session_state.kb_error = str(exc)
 
-if not st.session_state.kb_ready:
-    initialise_kb()
+
+def bootstrap_kb() -> None:
+    if st.session_state.kb_bootstrapped:
+        return
+    st.session_state.kb_bootstrapped = True
+    try:
+        collection = load_existing_collection() if collection_exists() else None
+        if collection is not None:
+            build_bm25_index(collection)
+            st.session_state.collection = collection
+            _update_chunk_counts(collection)
+            st.session_state.kb_ready = True
+            st.session_state.kb_error = None
+        else:
+            st.session_state.kb_ready = False
+    except Exception as exc:
+        st.session_state.kb_ready = False
+        st.session_state.kb_error = str(exc)
+
+
+bootstrap_kb()
 
 # ─────────────────────────────────────────────────────────────────────────────
 # HELPERS
@@ -342,6 +372,13 @@ with left_col:
     if rebuild_needed:
         initialise_kb(force_rebuild=True)
         st.rerun()
+
+    if not st.session_state.kb_ready:
+        kb_msg = st.session_state.kb_error or "No prebuilt FAISS index found yet."
+        st.markdown(
+            f'<div class="alert"><div class="adot"></div>Knowledge base not ready: {kb_msg}</div>',
+            unsafe_allow_html=True,
+        )
 
     # Stats
     qr  = st.session_state.queries_run
@@ -503,7 +540,8 @@ with right_col:
 # ─────────────────────────────────────────────────────────────────────────────
 if submit and user_query.strip():
     if not st.session_state.kb_ready or st.session_state.collection is None:
-        st.error("Knowledge base not loaded. Click ↺ Rebuild Index.")
+  kb_msg = st.session_state.kb_error or "Click ↺ Rebuild Index to initialize it."
+  st.error(f"Knowledge base not loaded. {kb_msg}")
     else:
         st.session_state.submitted_query = user_query.strip()
 

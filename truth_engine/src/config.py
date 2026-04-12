@@ -32,6 +32,7 @@ EMBEDDING_MODEL         = "all-MiniLM-L6-v2"
 # ── Cross-Encoder re-ranker model ─────────────────────────────────────────────
 # ms-marco is trained on passage relevance — ideal for technical Q&A re-ranking
 RERANKER_MODEL          = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+ENABLE_CROSS_ENCODER   = os.getenv("ENABLE_CROSS_ENCODER", "true").strip().lower() == "true"
 
 # ── Retrieval settings ────────────────────────────────────────────────────────
 TOP_K_RESULTS           = 5       # Final results returned to user after re-ranking
