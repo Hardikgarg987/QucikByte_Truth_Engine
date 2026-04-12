@@ -49,6 +49,17 @@ This repo is deployable on Render with the included blueprint file:
 - `faiss_store/` is gitignored; index files are rebuilt at startup from `data/`.
 - First deploy can take longer due to model downloads and index creation.
 
+### If Deploy Opens With `numpy.core.multiarray failed to import`
+
+This usually means FAISS was installed with an incompatible NumPy major version.
+This project pins NumPy to `1.26.4` for FAISS compatibility.
+
+After pulling latest changes:
+
+1. In Render, open your service.
+2. Click **Manual Deploy** -> **Clear build cache & deploy**.
+3. Wait for rebuild, then open the service URL again.
+
 ## Source Hierarchy
 
 | Source | File | Priority | Description |

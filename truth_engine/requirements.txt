@@ -3,7 +3,7 @@
 
 # Vector store (FAISS — pre-built Windows wheels, no MSVC needed)
 faiss-cpu==1.8.0
-numpy>=1.24
+numpy==1.26.4
 
 # Embeddings + Cross-Encoder re-ranker
 sentence-transformers==3.3.1
