@@ -1,0 +1,50 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+.eggs/
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env.local
+.env
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+# Keep .env.example but never commit the real .env with API keys
+.env
+
+# ── Truth Engine specific ──────────────────────────────────────────────────────
+# FAISS index and metadata — rebuilt locally from source files
+faiss_store/
+
+# Uploaded source file overrides — users bring their own
+# (the default data/ files ARE committed as the starter dataset)
+
+# ── Streamlit ─────────────────────────────────────────────────────────────────
+.streamlit/secrets.toml
+
+# ── IDEs & editors ────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Testing & coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+*.log
+*.tmp
+*.zip

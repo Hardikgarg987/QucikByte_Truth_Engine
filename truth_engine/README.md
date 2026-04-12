@@ -1,0 +1,102 @@
+# Truth Engine
+
+Multi-source RAG system for the QuickBite Food Delivery platform.
+Reconciles three knowledge sources with strict source authority enforcement,
+hybrid search, cross-encoder re-ranking, and automatic conflict detection.
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Add your API keys to .env
+cp .env.example .env
+# Edit .env with your Gemini or Groq API key
+
+# 3. Launch Streamlit UI
+python -m streamlit run app.py
+
+# 4. Or use the CLI
+python cli.py                                              # interactive mode
+python cli.py --query "What is the minimum order amount?" # single query
+python cli.py --provider Groq --query "..."               # specify provider
+python cli.py --rebuild                                    # force re-index
+python cli.py --json-output --query "..."                  # JSON output
+```
+
+## Source Hierarchy
+
+| Source | File | Priority | Description |
+|--------|------|----------|-------------|
+| A | technical_manual.txt | 1 (GOLDEN) | QuickBite Official Policy Manual v5 |
+| B | support_logs.json | 2 | Customer Support Tickets (12 real cases) |
+| C | legacy_wiki.md | 3 | Help Wiki (2021 — Archived, outdated) |
+
+## Contradiction Map
+
+These are the deliberate conflicts between Source A and Source C
+that the Truth Engine is designed to detect and resolve:
+
+| Topic | Source A (correct) | Source C (wrong) |
+|---|---|---|
+| Minimum order amount | Rs. 100 | Rs. 50 |
+| Free delivery threshold | Orders above Rs. 300 | Orders above Rs. 200 |
+| Delivery charge | Rs. 30 | Rs. 20 |
+| Free cancellation window | 3 minutes | 5 minutes |
+| Late delivery compensation | Rs. 50 auto-credit | Contact support, agent decides |
+| Restaurant cancellation credit | Rs. 75 | Rs. 30 |
+| Credit card refund timeline | 5–7 business days | 7–14 business days |
+| Pro monthly price | Rs. 149 | Rs. 99 |
+| Pro annual price | Rs. 999 | Rs. 799 |
+| Pro refund window | 7 days | 3 days |
+| COD order limit | Rs. 1,000 | Rs. 2,000 |
+| COD handling fee | Rs. 10 | Free (no fee) |
+| Delivery partner min age | 18 years | 21 years |
+| Delivery partner base pay | Rs. 25 per delivery | Rs. 15 per delivery |
+
+## Project Structure
+
+```
+truth_engine/
+├── app.py                  # Streamlit web UI
+├── cli.py                  # Command-line interface
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+├── FAILURE_AND_MITIGATION.md
+├── data/
+│   ├── technical_manual.txt   # Source A — Official Policy Manual
+│   ├── support_logs.json      # Source B — Customer Support Tickets
+│   └── legacy_wiki.md         # Source C — Archived 2021 Help Wiki
+└── src/
+    ├── __init__.py
+    ├── config.py           # All constants — no magic numbers elsewhere
+    ├── ingestor.py         # Multi-format chunking + metadata attachment
+    ├── vector_store.py     # FAISS persistence + retrieval
+    ├── hybrid_retriever.py # BM25 + FAISS + RRF + Cross-Encoder (Tier 2)
+    ├── conflict_detector.py # Conflict detection + source prioritization (Tier 3)
+    ├── rag_engine.py       # RAG pipeline + response packaging
+    └── llm_router.py       # Gemini / Groq abstraction
+```
+
+## Architecture Notes
+
+- **Metadata-first authority:** Source priority is encoded at ingestion as
+  integer metadata (`priority: 1/2/3`). The LLM cannot override this.
+- **Hybrid retrieval:** FAISS semantic search + BM25 keyword search merged
+  via Reciprocal Rank Fusion, then re-ranked by a Cross-Encoder.
+- **Confidence gate:** If max cross-encoder score < 0.40, the system refuses
+  to answer rather than hallucinate.
+- **Conflict detection:** Source A always wins. Source C conflicts are flagged
+  as archived/outdated with the exact contradicting values shown to the user.
+- **File uploaders:** Replace any source file via the UI — index rebuilds automatically.
+
+## Switching Domains
+
+Only one file needs to change when you switch topics:
+`src/conflict_detector.py` — update the three pattern lists
+(`NUMERIC_PATTERNS`, `KEYWORD_PATTERNS`, `PROCEDURAL_PATTERNS`)
+to match the contradiction-prone facts in your new domain.
+Everything else — chunking, embedding, retrieval, UI — is topic-agnostic.

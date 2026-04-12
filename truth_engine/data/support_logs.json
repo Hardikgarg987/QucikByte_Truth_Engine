@@ -1,0 +1,122 @@
+[
+  {
+    "ticket_id": "T-001",
+    "date": "2024-01-10",
+    "customer": "Rahul M.",
+    "city": "Mumbai",
+    "category": "Late Delivery",
+    "issue": "Customer ordered biryani from a restaurant at 7:30 PM. App showed estimated delivery of 40 minutes. Order arrived at 9:15 PM — 65 minutes late. Customer is furious and wants compensation.",
+    "resolution": "Verified order details. Confirmed delivery was 65 minutes beyond the estimated time. Per policy section 3.4, customers are eligible for a Rs. 50 QuickBite Credit when an order arrives more than 30 minutes late. Credit of Rs. 50 automatically applied to account. Customer also received a personal apology message. Issue escalated to delivery partner team for review.",
+    "notes": "This was peak dinner rush hour (7-10 PM). Delivery partner had 3 active orders simultaneously. The automatic Rs. 50 credit system worked correctly — it was already applied before the customer contacted support."
+  },
+  {
+    "ticket_id": "T-002",
+    "date": "2024-01-14",
+    "customer": "Sneha P.",
+    "city": "Bengaluru",
+    "category": "Missing Items",
+    "issue": "Customer ordered a combo meal from a burger restaurant. Received the burger and fries but the cold drink was missing. Total order value was Rs. 450. The drink cost Rs. 80.",
+    "resolution": "Customer submitted a report with a photo of the delivered order showing no drink. Partial refund of Rs. 80 processed per policy section 5.4. Refund sent to UPI (PhonePe) — expected in 2 to 3 business days per section 5.2. Restaurant partner flagged for packaging quality review.",
+    "notes": "Partial refund correctly applied only to the missing item value. Customer acknowledged the burger and fries were fine and did not want a full refund for the entire order. Photo evidence made this straightforward to resolve."
+  },
+  {
+    "ticket_id": "T-003",
+    "date": "2024-01-18",
+    "customer": "Arjun K.",
+    "city": "Delhi",
+    "category": "Cancellation",
+    "issue": "Customer placed an order and then changed his mind 8 minutes later and tried to cancel. App showed cancellation fee of Rs. 25 but customer insists he should be able to cancel for free.",
+    "resolution": "Explained to customer that the free cancellation window is 3 minutes per section 4.1. Since 8 minutes had passed, the Rs. 25 cancellation fee applies because the restaurant had already started preparing the food. Customer reluctantly agreed. Cancellation processed with Rs. 25 fee deducted from refund. Net refund of order value minus Rs. 25 issued.",
+    "notes": "Customer was unaware of the 3-minute free cancellation window. Many customers assume the window is longer. Consider making the cancellation countdown timer more visible in the app during the 3-minute window."
+  },
+  {
+    "ticket_id": "T-004",
+    "date": "2024-01-23",
+    "customer": "Meera S.",
+    "city": "Chennai",
+    "category": "Wrong Order Delivered",
+    "issue": "Customer ordered a veg thali but received a non-veg fish curry meal instead. Customer is vegetarian and is very upset. She also has a fish allergy.",
+    "resolution": "Immediate escalation given allergy risk. Full refund processed to QuickBite Wallet (instant per section 5.2) rather than original payment method to speed up the process. Customer confirmed no allergic reaction occurred. Restaurant issued a formal warning. Food safety team notified. An additional Rs. 150 goodwill credit added given the serious allergy risk.",
+    "notes": "This is a serious safety incident — wrong food delivered to a customer with a documented allergy. The standard refund policy was followed but goodwill credit was added above and beyond policy as this was a safety issue, not just a quality issue."
+  },
+  {
+    "ticket_id": "T-005",
+    "date": "2024-02-01",
+    "customer": "Vikram R.",
+    "city": "Hyderabad",
+    "category": "Promo Code Not Working",
+    "issue": "Customer tried to use promo code SAVE50 at checkout. App shows 'Invalid promo code' error. Customer says he received the code via SMS today.",
+    "resolution": "Checked promo code database. SAVE50 is valid and within expiry date. Issue traced to a technical glitch affecting customers who had used a promo code in the last 7 days — system incorrectly flagging them. Bug ticket raised with tech team. Applied equivalent Rs. 50 discount manually to customer's next order. Apology sent.",
+    "notes": "Per policy section 8.1, promo codes can only be used once per account. This was NOT a duplicate use — this was a system bug. The customer was on their first use of this code. Manual resolution applied."
+  },
+  {
+    "ticket_id": "T-006",
+    "date": "2024-02-07",
+    "customer": "Divya N.",
+    "city": "Pune",
+    "category": "Refund Delay",
+    "issue": "Customer cancelled an order on January 30 (restaurant cancelled due to closure). Expected refund to credit card by February 6 at the latest (5 to 7 business days). It is now February 7 and no refund received.",
+    "resolution": "Checked refund status. Refund was processed on January 30 to the customer's credit card. Per section 5.2, credit card refunds take 5 to 7 business days — February 7 is exactly 7 business days. Informed customer the refund should appear today or tomorrow. Advised to check bank statement and call bank if not received by February 9. Provided refund reference ID.",
+    "notes": "Credit card refunds are at the timeline of the bank, not QuickBite. QuickBite initiates the refund immediately — the 5 to 7 business day timeline is the bank's processing time. Customer satisfaction: resolved with explanation."
+  },
+  {
+    "ticket_id": "T-007",
+    "date": "2024-02-12",
+    "customer": "Karan B.",
+    "city": "Kolkata",
+    "category": "QuickBite Pro",
+    "issue": "Customer subscribed to QuickBite Pro 3 days ago (monthly plan at Rs. 149). Has not used any Pro benefits yet. Wants to cancel and get a full refund because he realised he does not order food frequently enough.",
+    "resolution": "Per policy section 7.3, customers can get a full refund if they cancel within 7 days and have not used any Pro benefits. Confirmed customer had not used free delivery or any Pro discount in 3 days. Full refund of Rs. 149 issued to original payment method. Subscription cancelled immediately. Customer thanked for trying Pro.",
+    "notes": "This is the correct application of the 7-day Pro refund policy. No Pro benefits were used so the full refund applies. If the customer had used even one free delivery, the refund would not be applicable."
+  },
+  {
+    "ticket_id": "T-008",
+    "date": "2024-02-20",
+    "customer": "Pooja T.",
+    "city": "Ahmedabad",
+    "category": "Delivery Partner Complaint",
+    "issue": "Customer reports that the delivery partner was rude, rang the doorbell 5 times rapidly at 11 PM while children were sleeping, and threw the bag on the doorstep rather than placing it carefully.",
+    "resolution": "Delivery partner behaviour logged as a complaint. Per section 3.3, delivery partners must handle food with care and maintain a courteous manner. Partner's account flagged. Rating reviewed — this partner had already received 3 similar complaints in the past 30 days. Account suspended pending performance review. Customer issued Rs. 50 goodwill credit.",
+    "notes": "Partner rating was 3.8 before this complaint. The combination of a rating below 4.0 and multiple behavioural complaints triggered the suspension. Section 10.3 states that partners with average ratings below 3.5 are flagged — this partner had not hit that threshold yet but behavioural complaints are handled separately."
+  },
+  {
+    "ticket_id": "T-009",
+    "date": "2024-03-01",
+    "customer": "Suresh G.",
+    "city": "Mumbai",
+    "category": "COD Order Issue",
+    "issue": "Customer tried to place a Cash on Delivery order for Rs. 1,200 worth of food from a restaurant. App is not allowing COD as a payment option for this order.",
+    "resolution": "Explained to customer that per section 11.2, Cash on Delivery is only available for orders up to Rs. 1,000. Orders above Rs. 1,000 must use a digital payment method. Guided customer to use UPI or debit card instead. Customer split the order into two separate orders (Rs. 600 each) and used COD for both — this is permitted as each individual order is below Rs. 1,000.",
+    "notes": "Interesting edge case — customer splitting a large order into two smaller COD orders is allowed since each individual order is within the Rs. 1,000 limit. No policy violation."
+  },
+  {
+    "ticket_id": "T-010",
+    "date": "2024-03-08",
+    "customer": "Ananya S.",
+    "city": "Bengaluru",
+    "category": "Scheduled Order",
+    "issue": "Customer scheduled an order for Sunday lunch (12 PM) on Friday evening. She now wants to cancel it (it is Saturday morning — 26 hours before the scheduled time). She is worried she will be charged a cancellation fee.",
+    "resolution": "Per section 2.4, scheduled orders can be cancelled for free up to 2 hours before the scheduled delivery time. Since the delivery is at 12 PM Sunday and the customer is cancelling at approximately 10 AM Saturday, that is roughly 26 hours before delivery — well within the free cancellation window. Order cancelled with no charge. Full refund issued.",
+    "notes": "Customer was confused because she remembered seeing the Rs. 25 cancellation fee mentioned elsewhere and assumed it applied here. The key distinction is that the free cancellation window for regular orders is 3 minutes, but for scheduled orders it is 2 hours before the scheduled time."
+  },
+  {
+    "ticket_id": "T-011",
+    "date": "2024-03-15",
+    "customer": "Rohan M.",
+    "city": "Delhi",
+    "category": "Restaurant Cancelled Order",
+    "issue": "Customer ordered Rs. 650 worth of food from a pizza restaurant at lunchtime. Restaurant cancelled 20 minutes later saying they ran out of a key ingredient. Customer is disappointed and wants to know about refund and compensation.",
+    "resolution": "Per policy section 4.2, when a restaurant cancels an order the customer receives a full refund to the original payment method (5 to 7 business days for credit card) plus a QuickBite Credit of Rs. 75 as compensation. Both applied. Customer acknowledged the Rs. 75 credit and said it covered a future order. Restaurant's cancellation rate reviewed — this is the third cancellation in two weeks.",
+    "notes": "Rs. 75 QuickBite Credit for restaurant-cancelled orders is a fixed amount regardless of the order value. The credit is for inconvenience, not proportional to order size. Restaurant has been flagged for excessive cancellations — three in 14 days triggers a warning."
+  },
+  {
+    "ticket_id": "T-012",
+    "date": "2024-03-22",
+    "customer": "Nisha J.",
+    "city": "Chennai",
+    "category": "Food Quality",
+    "issue": "Customer received food that she describes as cold, soggy, and clearly not freshly prepared. The restaurant is 2 km away and delivery took 55 minutes. She wants a refund.",
+    "resolution": "Customer submitted photos showing soggy food. However, cold and soggy food after a 55-minute delivery journey does not automatically qualify as significantly below standard per section 5.1 — some food types deteriorate in transit. Partial goodwill credit of Rs. 100 offered as the delivery time was unusually long for a 2 km distance. Customer accepted. Delivery time investigated — found delivery partner had accepted two other orders during this delivery, causing delay.",
+    "notes": "Food quality complaints are judged on the standard of 'significantly below acceptable standards' per section 5.1. A long delivery causing temperature drop is more of a delivery issue than a food quality issue. The Rs. 100 goodwill credit was a discretionary decision, not a policy mandate. Multi-order handling causing delays is a known system problem."
+  }
+]

@@ -1,0 +1,270 @@
+================================================================
+QUICKBITE FOOD DELIVERY
+OFFICIAL POLICY & OPERATIONS MANUAL
+Document ID: QB-POLICY-V5
+Version: 5.0 | Date: 2024-01-01
+Classification: Company Authority — GOLDEN TRUTH
+Approved by: QuickBite Policy & Operations Team
+================================================================
+
+1. WELCOME TO QUICKBITE
+------------------------
+QuickBite is an online food delivery platform that connects hungry
+customers with their favourite local restaurants. This manual contains
+the official rules, policies, and procedures that govern how QuickBite
+works — for customers, restaurant partners, and delivery partners alike.
+
+This manual is the single source of truth for all QuickBite policies.
+Any older help articles, wikis, or informal guides are superseded
+by this document.
+
+2. PLACING AN ORDER
+--------------------
+2.1 How to Place an Order
+Placing an order on QuickBite is simple:
+  Step 1: Open the QuickBite app or website.
+  Step 2: Enter your delivery address to see available restaurants.
+  Step 3: Browse the menu and add items to your cart.
+  Step 4: Review your cart and apply any promo codes.
+  Step 5: Choose your payment method and confirm the order.
+  Step 6: Track your order in real time on the app.
+
+2.2 Minimum Order Value
+The minimum order value on QuickBite is Rs. 100.
+Orders below Rs. 100 cannot be placed, regardless of the restaurant.
+
+2.3 Order Confirmation
+Once you place an order, you will receive:
+  - An in-app notification confirming the order.
+  - A confirmation SMS to your registered mobile number.
+  - An email confirmation to your registered email address.
+
+The order is confirmed only when the restaurant accepts it.
+If a restaurant does not accept within 10 minutes, the order is
+automatically cancelled and a full refund is issued.
+
+2.4 Scheduling Orders in Advance
+You can schedule an order up to 48 hours in advance.
+Scheduled orders can be cancelled without any charges up to
+2 hours before the scheduled delivery time.
+
+3. DELIVERY
+------------
+3.1 Delivery Time Estimate
+The estimated delivery time shown on the app is calculated based on:
+  - The restaurant's current preparation time.
+  - Distance from the restaurant to your delivery address.
+  - Current traffic and weather conditions.
+  - Number of active orders being handled by nearby delivery partners.
+
+The standard estimated delivery time is 30 to 45 minutes.
+
+3.2 Delivery Charges
+Delivery charges on QuickBite are as follows:
+  - Orders above Rs. 300: FREE delivery.
+  - Orders between Rs. 100 and Rs. 300: Rs. 30 delivery charge.
+  - QuickBite Pro subscribers: FREE delivery on ALL orders.
+
+Delivery charges are shown clearly at checkout before payment.
+
+3.3 Delivery Partner Behaviour
+QuickBite delivery partners are expected to:
+  - Arrive at the restaurant promptly and collect the order.
+  - Handle food with care — no throwing, dropping, or mishandling packages.
+  - Contact the customer if they cannot find the delivery address.
+  - Deliver within the estimated time window.
+  - Maintain a professional and courteous manner at all times.
+
+3.4 What Happens If Your Order Is Late
+If your order arrives more than 30 minutes after the estimated
+delivery time shown at checkout, you are eligible for a QuickBite
+Credit of Rs. 50 automatically added to your account.
+No need to contact support — the credit is applied automatically.
+
+3.5 Contactless Delivery
+Contactless delivery is available on QuickBite.
+Select "Leave at door" during checkout. The delivery partner will
+take a photo of the delivered order and share it with you via the app.
+
+4. CANCELLATIONS
+-----------------
+4.1 Cancellation Window
+You can cancel your order for FREE within 3 minutes of placing it.
+After 3 minutes, a cancellation fee of Rs. 25 applies, because the
+restaurant may have already started preparing your food.
+After the restaurant has confirmed preparation, cancellation is
+not possible through the app — contact QuickBite Support.
+
+4.2 Cancellation by Restaurant
+If a restaurant cancels your order (for example, due to ingredient
+unavailability or closing early), you will receive:
+  - A full refund to your original payment method within 5 to 7 business days.
+  - A QuickBite Credit of Rs. 75 as compensation for the inconvenience.
+
+4.3 Cancellation by Delivery Partner
+If a delivery partner cancels after picking up the order, QuickBite will:
+  - Attempt to reassign the order to another delivery partner.
+  - If reassignment is not possible, issue a full refund.
+  - Add a QuickBite Credit of Rs. 100 to your account for the inconvenience.
+
+4.4 Cancellations Due to Long Wait Times
+If you have been waiting more than 60 minutes beyond the estimated
+delivery time without any update, you can cancel the order for free
+from the app by selecting "Order is too late" as the reason.
+A full refund will be processed automatically.
+
+5. REFUNDS
+-----------
+5.1 When Are You Eligible for a Refund?
+You are eligible for a refund in the following situations:
+  - The order was cancelled (by you within the free window, by the restaurant, or by QuickBite).
+  - The wrong items were delivered.
+  - Items were missing from your order.
+  - The food quality was significantly below acceptable standards (spoiled, contaminated, or inedible).
+  - The order was never delivered.
+
+5.2 How Long Does a Refund Take?
+Refund timelines depend on the payment method:
+  - QuickBite Wallet: Instant (within seconds).
+  - UPI (GPay, PhonePe, Paytm): 2 to 3 business days.
+  - Debit Card: 3 to 5 business days.
+  - Credit Card: 5 to 7 business days.
+  - Net Banking: 5 to 7 business days.
+
+5.3 How to Request a Refund
+  Step 1: Go to "My Orders" in the app.
+  Step 2: Select the affected order.
+  Step 3: Tap "Report a Problem."
+  Step 4: Choose the issue type (wrong item, missing item, quality issue, etc.)
+  Step 5: Upload a photo if you have one — this speeds up the review.
+  Step 6: Submit. You will receive a response within 24 hours.
+
+5.4 Refund for Partial Orders
+If only some items are missing or incorrect, you will receive a
+partial refund proportional to the value of the affected items.
+The rest of the order will not be refunded.
+
+6. QUICKBITE SUPPORT
+----------------------
+6.1 How to Contact Support
+QuickBite offers three support channels:
+  - In-App Chat: Available 24 hours a day, 7 days a week.
+  - Phone: 1800-QB-HELP (available from 8 AM to 11 PM daily).
+  - Email: support@quickbite.in (response within 24 hours).
+
+6.2 Support Response Times
+  - In-App Chat: Immediate (AI assistant), escalated to human agent within 5 minutes.
+  - Phone: Average wait time 3 to 5 minutes during peak hours.
+  - Email: Response within 24 hours, resolution within 48 hours.
+
+6.3 Escalating a Complaint
+If you are not satisfied with the initial support response,
+you can escalate your complaint to a senior agent.
+Escalated complaints are reviewed within 24 hours and resolved
+within 48 hours of escalation.
+
+7. QUICKBITE PRO SUBSCRIPTION
+-------------------------------
+7.1 What Is QuickBite Pro?
+QuickBite Pro is our premium subscription plan that offers:
+  - FREE delivery on ALL orders (no minimum order value).
+  - 10% discount on orders above Rs. 500.
+  - Priority customer support (queue jump — average wait under 2 minutes).
+  - Access to exclusive Pro-only restaurant deals and menu items.
+  - Early access to new QuickBite features.
+
+7.2 QuickBite Pro Pricing
+  - Monthly plan: Rs. 149 per month.
+  - Annual plan: Rs. 999 per year (saves Rs. 789 vs monthly).
+
+7.3 Cancelling QuickBite Pro
+You can cancel your Pro subscription at any time from Settings.
+  - If you cancel within 7 days of subscribing and have not used any Pro benefits,
+    you will receive a full refund.
+  - After 7 days, the subscription runs until the end of the billing period.
+    No partial refunds for unused days.
+
+8. PROMO CODES & OFFERS
+-------------------------
+8.1 How Promo Codes Work
+Enter your promo code at checkout in the "Apply Promo Code" field.
+  - Promo codes can only be used once per account unless stated otherwise.
+  - Promo codes cannot be combined with other active offers.
+  - Promo codes cannot be applied to already-discounted items.
+
+8.2 Expired or Invalid Promo Codes
+If a promo code does not work:
+  - Check the expiry date — most codes expire within 30 days of issue.
+  - Confirm the minimum order value requirement (usually stated with the code).
+  - Ensure the code applies to your selected restaurant or food category.
+  - Contact support if the code is within its validity period but not working.
+
+8.3 Cashback Offers
+Some promotions offer cashback instead of an upfront discount.
+Cashback is credited to your QuickBite Wallet within 24 hours
+of order delivery confirmation.
+
+9. RESTAURANT PARTNERS
+------------------------
+9.1 How Restaurants Join QuickBite
+Restaurants interested in joining QuickBite can apply through the
+QuickBite Partner Portal at partner.quickbite.in.
+The onboarding process typically takes 7 to 10 business days.
+
+9.2 Restaurant Ratings
+Restaurant ratings on QuickBite are based on verified customer reviews only.
+Only customers who have ordered from the restaurant can leave a review.
+Reviews are displayed publicly and cannot be deleted by the restaurant.
+
+9.3 Food Safety Standards
+All restaurant partners must comply with:
+  - FSSAI (Food Safety and Standards Authority of India) certification.
+  - QuickBite's own Food Safety Checklist (updated annually).
+  - Regular hygiene inspections (unannounced) by the QuickBite quality team.
+
+Restaurants failing two consecutive hygiene inspections are suspended
+from the platform until they pass a re-inspection.
+
+10. DELIVERY PARTNER PROGRAMME
+--------------------------------
+10.1 Becoming a Delivery Partner
+To become a QuickBite delivery partner you need:
+  - Age: 18 years or above.
+  - A valid driving licence (two-wheeler or car).
+  - A smartphone with the QuickBite Delivery app installed.
+  - Aadhaar card and PAN card for identity verification.
+  - A background check clearance (processed within 3 to 5 business days).
+
+10.2 Earnings
+Delivery partners earn:
+  - A base pay of Rs. 25 per delivery.
+  - A distance bonus of Rs. 5 per kilometre beyond the first 3 kilometres.
+  - Peak-hour bonus: Rs. 15 extra per delivery during peak hours
+    (12 PM to 2 PM and 7 PM to 10 PM).
+  - Weekend bonus: Rs. 10 extra per delivery on Saturdays and Sundays.
+
+10.3 Delivery Partner Ratings
+Delivery partners are rated by customers after every delivery.
+Partners maintaining an average rating below 3.5 out of 5
+over 30 consecutive deliveries will be flagged for a performance review.
+
+11. PAYMENTS
+-------------
+11.1 Accepted Payment Methods
+QuickBite accepts the following payment methods:
+  - QuickBite Wallet (stored balance).
+  - UPI (Google Pay, PhonePe, Paytm, BHIM UPI).
+  - Debit Cards (Visa, Mastercard, RuPay).
+  - Credit Cards (Visa, Mastercard, American Express).
+  - Net Banking (all major Indian banks).
+  - Cash on Delivery (available in select cities only).
+
+11.2 Cash on Delivery
+Cash on Delivery (COD) is available for orders up to Rs. 1,000.
+Orders above Rs. 1,000 cannot use COD and must use a digital payment method.
+A COD handling fee of Rs. 10 applies to all cash orders.
+
+11.3 QuickBite Wallet
+The QuickBite Wallet can hold a maximum balance of Rs. 10,000.
+Wallet credits (from refunds, compensation, or cashback) expire
+after 12 months from the date of credit if unused.

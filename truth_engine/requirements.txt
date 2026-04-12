@@ -1,0 +1,25 @@
+# Truth Engine — Tier 2 Dependencies
+# Python 3.10+
+
+# Vector store (FAISS — pre-built Windows wheels, no MSVC needed)
+faiss-cpu==1.8.0
+numpy>=1.24
+
+# Embeddings + Cross-Encoder re-ranker
+sentence-transformers==3.3.1
+
+# BM25 keyword search (pure Python, no compilation needed)
+rank-bm25==0.2.2
+
+# LLM providers
+google-generativeai==0.7.2
+groq==0.9.0
+
+# Streamlit UI
+streamlit==1.37.0
+
+# Data handling
+python-dotenv==1.0.1
+
+# Markdown parsing
+markdown-it-py==3.0.0
