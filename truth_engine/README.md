@@ -17,12 +17,6 @@ cp .env.example .env
 # 3. Launch Streamlit UI
 python -m streamlit run app.py
 
-# 4. Or use the CLI
-python cli.py                                              # interactive mode
-python cli.py --query "What is the minimum order amount?" # single query
-python cli.py --provider Groq --query "..."               # specify provider
-python cli.py --rebuild                                    # force re-index
-python cli.py --json-output --query "..."                  # JSON output
 ```
 
 ## Deploy On Render (Streamlit)
@@ -79,17 +73,17 @@ On first deploy, the app shows `🔄 Building knowledge base (first startup)...`
 
 ### Non-Critical Console Warnings
 
-**`torch.classes._path._path` error** (PyTorch)  
-Appears repeatedly in logs: *"Tried to instantiate class '__path__._path', but it does not exist!"*  
+**`torch.classes._path._path` error** (PyTorch)
+Appears repeatedly in logs: *"Tried to instantiate class '__path__._path', but it does not exist!"*
 → Harmless. Comes from sentence-transformers internals. Model loads and works correctly.
 
-**`WebSocket is already in CLOSING or CLOSED state`**  
+**`WebSocket is already in CLOSING or CLOSED state`**
 → Harmless. Normal Streamlit client reconnection attempt.
 
-**`Gather usage stats: false`**  
+**`Gather usage stats: false`**
 → Expected. Telemetry is disabled by `.streamlit/config.toml`.
 
-**Font preload warnings** (*"was preloaded using link preload but not used..."*)  
+**Font preload warnings** (*"was preloaded using link preload but not used..."*)
 → Harmless. Browser warning about Streamlit's font loading timing. No impact on app.
 
 ## Source Hierarchy
@@ -127,7 +121,6 @@ that the Truth Engine is designed to detect and resolve:
 ```
 truth_engine/
 ├── app.py                  # Streamlit web UI
-├── cli.py                  # Command-line interface
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
