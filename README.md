@@ -1,5 +1,8 @@
 # QuickBite Truth Engine
 
+[Compare QuickBite policies](https://truth-engine-43dl.onrender.com/) · Start with the minimum order value, then switch to the free cancellation window. The public comparison needs no API key. Allow time for the first visit if the app is asleep.
+
+
 ### Try the source comparison without a key
 
 From `truth_engine/`, install `streamlit` and `python-dotenv`, then run `python -m streamlit run app.py`. The first screen compares the conflicting minimum orders in the policy manual and archived wiki. Choose other topics from the menu. This mode runs the rule-based detector over all bundled documents. For model-based queries, follow the full setup below.
