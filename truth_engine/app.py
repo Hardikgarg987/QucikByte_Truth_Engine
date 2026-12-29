@@ -18,16 +18,47 @@ import streamlit as st
 
 from src.config import LLM_PROVIDERS, DEFAULT_LLM_PROVIDER, SIMILARITY_THRESHOLD, DATA_DIR
 from src.ingestor import ingest_all_sources
-from src.vector_store import build_vector_store, load_existing_collection, collection_exists
-from src.hybrid_retriever import build_bm25_index
-from src.rag_engine import query as rag_query
-
 st.set_page_config(
     page_title="Truth Engine",
     page_icon="⚙",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
+
+if not st.checkbox("Use live retrieval and a model provider"):
+    from src.conflict_detector import detect_conflicts
+
+    st.title("Which policy applies?")
+    st.caption("QuickBite · Source comparison · No model or API key required")
+    chunks = ingest_all_sources()
+    evidence = [{"text": chunk["text"], "metadata": chunk} for chunk in chunks]
+    conflicts = {r.topic: r for r in detect_conflicts(evidence)}
+    if not conflicts:
+        st.info("No conflicting policies detected in these sources.")
+        st.stop()
+    topics = sorted(conflicts, key=lambda t: t != "Minimum Order Value")
+    selected = st.selectbox("Policy question", topics)
+    report = conflicts[selected]
+    st.subheader(report.winner_value)
+    st.write(report.resolution)
+    left, right = st.columns(2)
+    for col, label, value, rank in [
+        (left, report.winner_label, report.winner_value, report.winner_priority),
+        (right, report.loser_label, report.loser_value, report.loser_priority),
+    ]:
+        with col:
+            st.markdown(f"**Priority {rank} · {label}**")
+            st.write(value)
+    st.caption(f"{len(chunks)} chunks checked · {len(conflicts)} conflicting topics. This comparison uses source priority rules across all inputs. Live mode adds retrieval and generation.")
+    st.stop()
+
+try:
+    from src.vector_store import build_vector_store, load_existing_collection, collection_exists
+    from src.hybrid_retriever import build_bm25_index
+    from src.rag_engine import query as rag_query
+except ImportError:
+    st.info("Live mode requires the full dependencies. Install requirements.txt or return to the sample.")
+    st.stop()
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CSS
