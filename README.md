@@ -1,5 +1,10 @@
 # QuickBite Truth Engine
 
+### Try the source comparison without a key
+
+From `truth_engine/`, install `streamlit` and `python-dotenv`, then run `python -m streamlit run app.py`. The first screen compares the conflicting minimum orders in the policy manual and archived wiki. Choose other topics from the menu. This mode runs the rule-based detector over all bundled documents. For model-based queries, follow the full setup below.
+
+
 How should a support assistant answer when an archived wiki contradicts the policy manual? This Streamlit app ranks sources by authority, combines keyword and semantic retrieval, and flags conflicting answers.
 
 ## Run the app

@@ -207,6 +207,13 @@ def _extract_flat(pattern, text, exclude=None):
     return list(set(flat))
 
 
+def _format_value(values, unit):
+    value = ", ".join(values)
+    if unit.startswith("Rs. "):
+        return f"Rs. {value} {unit[4:]}"
+    return f"{value} {unit}"
+
+
 def _check_numeric(high_auth, low_auth):
     results = []
     for spec in NUMERIC_PATTERNS:
@@ -216,8 +223,8 @@ def _check_numeric(high_auth, low_auth):
             results.append(_build_report(
                 topic=spec["topic"], conflict_type="numeric",
                 high_auth=high_auth, low_auth=low_auth,
-                winner_value=f"Rs. {', '.join(vals_h)} ({spec['unit']})",
-                loser_value=f"Rs. {', '.join(vals_l)} ({spec['unit']})",
+                winner_value=_format_value(vals_h, spec["unit"]),
+                loser_value=_format_value(vals_l, spec["unit"]),
                 meta_h=high_auth["metadata"], meta_l=low_auth["metadata"],
             ))
     return results
